@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>راصد الوعي البيئي | Eco-Pulse AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--em:#042F2E;--teal:#0D9488;--mint:#10B981;--gold:#D97706;--bg:#F8FAFC;--card:#fff;--tx:#0f2a29;--mu:#475569;--bd:#d6e2e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#061a19;--card:#0b2a28;--tx:#e8f3f1;--mu:#9bb8b4;--bd:#1b4745}}
+:root[data-theme=dark]{--bg:#061a19;--card:#0b2a28;--tx:#e8f3f1;--mu:#9bb8b4;--bd:#1b4745}
+*{box-sizing:border-box}html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.7 'IBM Plex Sans Arabic',Cairo,sans-serif}
+h1,h2,h3,button,.tab{font-family:Cairo,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(4,47,46,.88);backdrop-filter:blur(12px);color:#fff;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#042F2E;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px Cairo}
+.badge{background:#fff;border-radius:12px;padding:3px;display:grid;place-items:center;width:46px;height:46px;flex:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 360px;justify-content:center}
+.tab{background:none;border:0;color:#cfe;padding:6px 12px;border-radius:99px;cursor:pointer;white-space:nowrap;font-size:14px}
+.tab[aria-current=true]{background:var(--gold);color:#fff}
+.live{font-size:12px;background:#0b4f4a;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:600 14px Cairo;cursor:pointer}
+.btn.gold{background:var(--gold)}.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:20px 16px 40px}
+section{display:none}section.on{display:block}
+.hero{background:linear-gradient(160deg,var(--em),#0a5b55);color:#fff;border-radius:24px;padding:40px 24px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.2;margin:0 0 10px;font-weight:800}
+.hero p{max-width:640px;color:#d3ece8;margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px}
+.kpi b{display:block;font:800 36px Cairo;color:var(--teal)}.kpi.g b{color:var(--gold)}
+h2{font-size:26px;margin:6px 0 14px}h3{margin:0 0 6px;font-size:18px}
+.muted{color:var(--mu);font-size:14px}
+form{display:grid;gap:10px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:84px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;background:#d1fae5;color:#065f46;border-radius:99px;padding:1px 10px}
+.chip.o{background:#fef3c7;color:#92400e}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:4px 14px;cursor:pointer;font:600 13px Cairo}
+.pill[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.brk{border-inline-start:6px solid var(--gold);background:linear-gradient(90deg,#fef3c722,transparent)}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}.modal .card{max-width:420px;width:100%;text-align:center}
+#qr{display:grid;place-items:center;padding:14px;background:#fff;border-radius:14px;margin:10px 0;min-height:240px}
+.tl{border-inline-start:3px solid var(--teal);padding-inline-start:16px;display:grid;gap:12px}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;inset-inline-start:-24px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--gold)}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.ok{background:#d1fae5;color:#064e3b}.no{background:#fee2e2;color:#7f1d1d}
+footer{background:var(--em);color:#cfe;padding:24px 16px;text-align:center;font-size:14px}
+footer .row{justify-content:center;margin-bottom:10px}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline:16px;margin:auto;max-width:360px;background:var(--em);color:#fff;padding:10px 16px;border-radius:12px;text-align:center;display:none;z-index:60}
+@media print{header,footer,nav,.btn,form,.pill,#toast,.modal{display:none!important}body::before{display:none}section:not(#s-schedule){display:none!important}#s-schedule{display:block!important}body,.card{background:#fff!important;color:#000!important}.two{display:block}.card{break-inside:avoid;margin-bottom:12px}}
+@media (prefers-reduced-motion:no-preference){.hero{animation:in .6s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="badge" title="الاتحاد العربي للشباب والبيئة"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="#F5C518"/><path d="M8 28C3 18 6 8 14 5M32 28c5-10 2-20-6-23" stroke="#0a7a3c" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><span>راصد الوعي البيئي<br><small>Eco-Pulse AI</small></span></div>
+ <nav id="nav"></nav>
+ <span class="live">🟢 مباشر | 250+ مشارك</span>
+ <div class="brand"><div class="badge"><img src="data:image/jpeg;base64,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" alt="شعار جامعة العبور OUST"></div><span style="font-size:12px">تمثيل جامعة العبور</span><button class="btn gold" id="qrBtn">📱 QR للمشاركة الفورية</button></div>
+</header>
+<main>
+<section id="s-home" class="on">
+ <div class="hero"><h1>إعلام ذكي... لكوكب أخضر</h1><p>المنصة الرقمية التفاعلية لمنتدى الشباب العربي الأفريقي الخامس عشر (الأقصر وأسوان 2026) — نحو توظيف الذكاء الاصطناعي في صناعة الوعي المناخي (SDG 13).</p><button class="btn gold" data-go="solutions">شارك بحلّك</button></div>
+ <div class="grid">
+  <div class="card kpi"><b id="k1">0</b>الحلول الشبابية المسجلة</div>
+  <div class="card kpi"><b id="k2">0</b>الدول المشاركة</div>
+  <div class="card kpi"><b id="k3">0</b>الأخبار والتقارير المنشورة</div>
+  <div class="card kpi g"><b>-40%</b>تقليل البصمة الرقمية عبر Green AI (تقدير استرشادي)</div>
+ </div>
+</section>
+
+<section id="s-news">
+ <h2>الأخبار البيئية وتغطية المنتدى</h2>
+ <div class="row" id="newsF"></div><br>
+ <button class="btn gold" id="newsBtn">نشر خبر أو تغطية ميدانية ✍️</button>
+ <form id="newsForm" hidden class="card" style="margin-top:12px">
+  <input name="author_name" placeholder="اسمك" required><input name="country" list="cl" placeholder="الدولة" required>
+  <select name="category"><option>أخبار المنتدى</option><option>تغطية ميدانية</option><option>أخبار بيئية عاجلة</option><option>قصص نجاح</option></select>
+  <select name="location_tag"><option>عام</option><option>الأقصر</option><option>أسوان</option></select>
+  <input name="headline" placeholder="العنوان" required><textarea name="summary" placeholder="تفاصيل الخبر" required></textarea>
+  <button class="btn">انشر الخبر</button>
+ </form>
+ <div id="newsList" class="grid" style="margin-top:14px"></div>
+</section>
+
+<section id="s-solutions">
+ <h2>حائط الحلول الشبابية</h2>
+ <div class="two">
+ <form id="solForm" class="card">
+  <input name="participant_name" placeholder="الاسم" required><input name="country" list="cl" placeholder="ابحث عن دولتك" required>
+  <input name="university_or_org" placeholder="الجامعة أو الجهة" required>
+  <select name="track"><option>الأمن المائي</option><option>العمل المناخي</option><option>التراث والبيئة</option><option>الأمن الغذائي</option></select>
+  <textarea name="problem_statement" placeholder="المشكلة البيئية" required></textarea><textarea name="proposed_solution" placeholder="الحل العملي" required></textarea>
+  <button class="btn">أضف حلّك إلى الحائط</button>
+ </form>
+ <div><div class="row" id="solF"></div><div id="solList" class="grid" style="margin-top:10px;grid-template-columns:1fr"></div></div>
+ </div>
+</section>
+
+<section id="s-fact">
+ <h2>تحدي التحقق البيئي</h2>
+ <div class="two">
+  <div class="card" id="quiz"></div>
+  <div class="card"><h3>لوحة المتصدرين</h3><div id="lb" class="muted">لا نتائج بعد. كن أول المتصدرين.</div><h3 style="margin-top:14px">ترتيب الدول</h3><div id="lbC" class="muted"></div></div>
+ </div>
+</section>
+
+<section id="s-lab">
+ <h2>مختبر «إعلام ذكي»</h2>
+ <div class="two">
+  <div class="card"><h3>مبسّط الأبحاث ومولّد سكريبت الريلز</h3>
+   <select id="rType"><option>دقيقة من أجل المياه</option><option>التراث يحكي</option><option>حكاية مناخية من بلدي</option></select><br><br>
+   <textarea id="rIn" placeholder="الصق ملخص الدراسة أو الفكرة العلمية"></textarea><br><br>
+   <select id="rPlat"><option>إنستجرام ريلز</option><option>تيك توك</option><option>يوتيوب شورتس</option></select><br><br><div class="row"><button class="btn" id="rGo">ولّد سكريبت 60 ثانية</button><button class="btn ghost" id="rCopy">نسخ</button></div><pre id="rOut" style="white-space:pre-wrap;font:inherit"></pre></div>
+  <div class="card"><h3>حاسبة بصمة Green AI</h3>
+   <label>عدد المشاهدات المتوقعة <input id="cV" type="number" value="1000" min="1"></label><br>
+   <label>مدة المحتوى بالدقائق <input id="cM" type="number" value="1" min="1"></label><div id="cOut" style="margin-top:10px"></div>
+   <p class="muted">تقديرات استرشادية: 0.4 جيجابايت للدقيقة بدقة 4K، و0.24 بعد الضغط الذكي (-40%)، و0.002 للإنفوجرافيك، بمعامل 0.1 كجم CO₂ لكل جيجابايت. راجع المصادر قبل الاستشهاد بها.</p></div>
+  <form id="labForm" class="card" style="grid-column:1/-1">
+   <h3>سلّم خطة حملة فريقك</h3>
+   <input name="team_name" placeholder="اسم الفريق" required><input name="members_countries" placeholder="دول الأعضاء" required>
+   <input name="campaign_title" placeholder="عنوان الحملة" required>
+   <select name="target_platform"><option>إنستجرام</option><option>تيك توك</option><option>يوتيوب</option><option>فيسبوك</option><option>إكس</option></select>
+   <textarea name="campaign_script" placeholder="السكريبت أو خطة الحملة" required></textarea><button class="btn">سلّم الحملة</button><div id="labList" class="muted"></div>
+  </form>
+ </div>
+</section>
+
+<section id="s-schedule">
+ <h2>البرنامج والتوصيات الختامية</h2>
+ <div class="two">
+  <div class="card"><h3>برنامج المنتدى</h3><div class="tl">
+   <div><b>الجمعة 11 ديسمبر</b><br>التحرك بالقطار والتنسيق مع مشرف الوفد</div>
+   <div><b>السبت 12 ديسمبر</b><br>الجلسة الافتتاحية وتكريم الكاتب صلاح جلال</div>
+   <div><b>الأحد 13 ديسمبر</b><br>5 جلسات علمية: السرد المناخي، الأمن المائي، القانون الدولي البيئي، التراث والذاكرة، إدارة الموارد المائية</div>
+   <div><b>الإثنين 14 ديسمبر</b><br>ورشة الإعلام البيئي وصناعة الوعي الرقمي</div>
+   <div><b>الثلاثاء 15 ديسمبر</b><br>السد العالي، وعروض الجامعات والتوصيات الختامية في أسوان</div>
+   <div><b>الأربعاء 16 ديسمبر</b><br>النيل والحديقة النباتية والقرية النوبية وزراعة الأشجار</div></div>
+   <p class="muted">الأيام مطابقة لتقويم 2026. تأكد من البرنامج الرسمي.</p></div>
+  <div class="card"><h3>وثيقة التوصيات المدمجة</h3>
+   <b>توصيات البحث</b><ul><li>إطلاق منصة «سفراء الوعي البيئي الرقميين».</li><li>تدريب الشباب على أدوات الذكاء الاصطناعي الإعلامي.</li><li>اعتماد معايير Green Media.</li></ul>
+   <b>أعلى حلول الشباب تصويتًا</b><ol id="topSol"><li class="muted">لا حلول بعد.</li></ol>
+   <button class="btn gold" id="pdfBtn">طباعة / تصدير التقرير الختامي (PDF)</button></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="row"><div class="badge" style="width:56px;height:56px"><svg viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="20" r="9" fill="#F5C518"/><path d="M8 28C3 18 6 8 14 5M32 28c5-10 2-20-6-23" stroke="#0a7a3c" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="badge" style="width:56px;height:56px"><img src="data:image/jpeg;base64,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" alt="OUST"></div></div>
+ الاتحاد العربي للشباب والبيئة | جامعة العبور للعلوم والتكنولوجيا OUST<br>
+ منتدى الشباب العربي الأفريقي الخامس عشر (الأقصر وأسوان 2026) — دورة الكاتب الكبير صلاح جلال<br>
+ فكرة وتطوير: محمود عماد المعداوي | كلية الحاسبات والذكاء الاصطناعي — جامعة العبور للعلوم والتكنولوجيا
+</footer>
+<div class="modal" id="qrM"><div class="card"><h3>امسح للمشاركة الفورية</h3><div id="qr"></div><button class="btn" id="qrX">إغلاق</button></div></div>
+<div id="toast" role="status"></div>
+<datalist id="cl"></datalist>
+<script>
+// ====== ضع مفاتيح Supabase هنا ======
+const SUPABASE_URL='';       // مثال: https://xxxx.supabase.co
+const SUPABASE_ANON_KEY='';  // مفتاح anon public
+// =====================================
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const C="🇪🇬 مصر,🇸🇦 السعودية,🇦🇪 الإمارات,🇯🇴 الأردن,🇱🇧 لبنان,🇮🇶 العراق,🇸🇾 سوريا,🇰🇼 الكويت,🇶🇦 قطر,🇧🇭 البحرين,🇴🇲 عُمان,🇾🇪 اليمن,🇵🇸 فلسطين,🇱🇾 ليبيا,🇹🇳 تونس,🇩🇿 الجزائر,🇲🇦 المغرب,🇲🇷 موريتانيا,🇸🇩 السودان,🇸🇴 الصومال,🇩🇯 جيبوتي,🇰🇲 جزر القمر,🇪🇹 إثيوبيا,🇰🇪 كينيا,🇺🇬 أوغندا,🇹🇿 تنزانيا,🇳🇬 نيجيريا,🇬🇭 غانا,🇸🇳 السنغال,🇿🇦 جنوب أفريقيا,🇨🇩 الكونغو الديمقراطية,🇷🇼 رواندا,🇸🇸 جنوب السودان,🇪🇷 إريتريا,🇨🇮 كوت ديفوار,🇨🇲 الكاميرون,🇿🇼 زيمبابوي,🇿🇲 زامبيا,🇲🇿 موزمبيق,🇧🇮 بوروندي".split(',');
+$('#cl').innerHTML=C.map(c=>`<option value="${c}">`).join('');
+const TABS=[['home','الرئيسية'],['news','الأخبار'],['solutions','حائط الحلول'],['fact','تحدي التحقق'],['lab','مختبر إعلام ذكي'],['schedule','البرنامج والتوصيات']];
+$('#nav').innerHTML=TABS.map(t=>`<button class="tab" data-go="${t[0]}">${t[1]}</button>`).join('');
+function go(n){if(!TABS.some(t=>t[0]===n))n='home';$$('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));$$('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.go===n));try{history.replaceState(null,'','#'+n)}catch(e){}scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+// data layer
+const S={news:[],solutions:[],scores:[],labs:[]};const COL={news:'eco_news_feed',solutions:'youth_solutions',scores:'fact_challenge_scores',labs:'media_lab_projects'};
+const now=()=>Date.now();
+const seed=[
+ {id:'s1',author_name:'فريق التحرير',country:'🇪🇬 مصر',category:'أخبار المنتدى',location_tag:'الأقصر',headline:'انطلاق الدورة الخامسة عشرة من منتدى الشباب العربي الأفريقي',summary:'يجتمع نحو 250 شابًا وشابة من الدول العربية والأفريقية في الأقصر وأسوان تحت شعار «إعلام ذكي... لكوكب أخضر».',created_at:now()-3e6},
+ {id:'s2',author_name:'فريق التحرير',country:'🇪🇬 مصر',category:'تغطية ميدانية',location_tag:'الأقصر',headline:'تراث الأقصر في مواجهة المناخ المتغير',summary:'ارتفاع الحرارة والرطوبة والمياه الجوفية من أبرز المخاطر على المعابد والآثار، ويطرح الشباب أفكارًا للتوثيق الرقمي والتوعية.',created_at:now()-2e6},
+ {id:'s3',author_name:'فريق التحرير',country:'🇪🇬 مصر',category:'أخبار بيئية عاجلة',location_tag:'أسوان',headline:'السد العالي والأمن المائي: ما الذي يحتاج الشباب لمعرفته؟',summary:'تناقش جلسات المنتدى إدارة المياه والتبخر وحقوق دول المصب، تمهيدًا لزيارة السد العالي في أسوان.',created_at:now()-1e6},
+ {id:'s4',author_name:'فريق التحرير',country:'🌍 عام',category:'قصص نجاح',location_tag:'عام',headline:'الكربون الأزرق: كيف تساعد المانجروف في خفض الانبعاثات؟',summary:'تشير دراسات إلى أن النظم الساحلية كالمانجروف تخزّن كربونًا للهكتار أكثر بكثير من كثير من الغابات البرية.',created_at:now()}];
+const sb=(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+if(!sb)console.warn('Supabase غير مضبوط: الموقع يعمل محليًا فقط.');
+function render(){
+ const news=S.news.length?S.news:seed;
+ $('#k1').textContent=S.solutions.length;$('#k3').textContent=news.length;
+ $('#k2').textContent=new Set([...S.solutions,...S.scores,...news.filter(n=>S.news.length)].map(x=>x.country).filter(Boolean)).size||0;
+ renderNews(news);renderSol();renderLB();
+ $('#labList').textContent=S.labs.length?`تم تسليم ${S.labs.length} حملة حتى الآن.`:'';
+ const top=[...S.solutions].sort((a,b)=>(b.votes||0)-(a.votes||0)).slice(0,5);
+ $('#topSol').innerHTML=top.length?top.map(s=>`<li>${esc(s.proposed_solution)} <span class="chip">${s.votes||0} 👍</span></li>`).join(''):'<li class="muted">لا حلول بعد.</li>';
+}
+const when=t=>new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
+let nf='الكل',sf='الكل';
+const NF=['الكل','أخبار المنتدى','تغطية ميدانية','أخبار بيئية عاجلة','قصص نجاح'],SF=['الكل','الأمن المائي','العمل المناخي','التراث والبيئة','الأمن الغذائي'];
+function pills(el,list,cur,set){$(el).innerHTML=list.map(l=>`<button class="pill" aria-pressed="${l===cur}">${l}</button>`).join('');$$(el+' .pill').forEach((b,i)=>b.onclick=()=>{set(list[i]);render()})}
+function renderNews(news){
+ pills('#newsF',NF,nf,v=>nf=v);
+ const l=news.filter(n=>nf==='الكل'||n.category===nf).sort((a,b)=>b.created_at-a.created_at);
+ $('#newsList').innerHTML=l.map((n,i)=>`<article class="card ${i===0&&nf==='الكل'?'brk':''}" style="${i===0&&nf==='الكل'?'grid-column:1/-1':''}"><div class="row"><span class="chip o">${esc(n.category)}</span><span class="chip">${esc(n.country)}</span><span class="chip">📍 ${esc(n.location_tag)}</span></div><h3>${esc(n.headline)}</h3><p>${esc(n.summary)}</p><div class="muted">${esc(n.author_name)} · ${when(n.created_at)}</div><button class="btn ghost" data-share="${esc(n.id)}" style="margin-top:8px">مشاركة الخبر</button></article>`).join('')||'<p class="muted">لا أخبار في هذا التصنيف. انشر أول خبر.</p>';
+ $$('[data-share]').forEach(b=>b.onclick=()=>{const n=news.find(x=>x.id===b.dataset.share);navigator.clipboard?.writeText(`${n.headline}\n${n.summary}\n${location.href}`).then(()=>toast('تم نسخ الخبر'),()=>toast('تعذّر النسخ'))});
+}
+function renderSol(){
+ pills('#solF',SF,sf,v=>sf=v);
+ $('#solList').innerHTML=S.solutions.filter(s=>sf==='الكل'||s.track===sf).sort((a,b)=>(b.votes||0)-(a.votes||0)).map(s=>`<div class="card"><div class="row"><span class="chip o">${esc(s.track)}</span><span class="chip">${esc(s.country)}</span></div><p><b>المشكلة:</b> ${esc(s.problem_statement)}<br><b>الحل:</b> ${esc(s.proposed_solution)}</p><div class="row muted">${esc(s.participant_name)} · ${esc(s.university_or_org)}<button class="btn" data-up="${esc(s.id)}" style="margin-inline-start:auto">تأييد الحل 👍 ${s.votes||0}</button></div></div>`).join('')||'<p class="muted">الحائط فارغ. أضف أول حل.</p>';
+ $$('[data-up]').forEach(b=>b.onclick=()=>vote(b.dataset.up));
+}
+function openQR() {
+  const modal = document.getElementById('qrModal');
+  const q = document.getElementById('qr');
+  // ضع رابط موقعك على Netlify هنا بالضبط:
+  const siteUrl = "https://netlify.app"; 
+  
+  modal.classList.add('on');
+  q.innerHTML = `
+    <img src="https://qrserver.com{encodeURIComponent(siteUrl)}" 
+         alt="QR Code" style="width:220px;height:220px;border-radius:12px;display:block;margin:auto;border:2px solid #0D9488">
+    <div style="margin-top:10px;font-size:13px;font-weight:700;color:#042F2E;direction:ltr">${siteUrl}</div>
+    <button class="btn gold" style="margin-top:10px;width:100%" 
+            onclick="navigator.clipboard.writeText('${siteUrl}');toast('✅ تم نسخ الرابط! ابعته على الجروب')">📋 نسخ رابط المنصة</button>
+  `;
+}
+
+async function save(k,d){
+ if(sb){const {error}=await sb.from(COL[k]).insert(d);if(error){console.error(error);toast('تعذّر الحفظ: '+error.message);return false}return true}
+ d.created_at=now();d.id='l'+now()+Math.random();S[k].push(d);render();return true}
+async function vote(id){
+ let done=false;try{done=localStorage.getItem('v'+id)}catch(e){}
+ if(done)return toast('أيّدت هذا الحل من قبل');
+ const s=S.solutions.find(x=>x.id===id);if(!s)return;
+ if(sb){const {error}=await sb.rpc('increment_votes',{sol_id:id});if(error){console.error(error);return toast('تعذّر تسجيل التأييد')}}
+ try{localStorage.setItem('v'+id,1)}catch(e){}
+ s.votes=(s.votes||0)+1;render()}
+function formHandler(f,k,after){$(f).addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(k==='solutions')d.votes=0;if(await save(k,d)){e.target.reset();toast('تم النشر');after&&after()}})}
+formHandler('#newsForm','news',()=>$('#newsForm').hidden=true);formHandler('#solForm','solutions');formHandler('#labForm','labs');
+$('#newsBtn').onclick=()=>$('#newsForm').hidden=!$('#newsForm').hidden;
+// quiz
+const Q=[
+ ['تخزّن النظم الساحلية الزرقاء كالمانجروف كربونًا للهكتار أكثر بكثير من كثير من الغابات البرية.',true,'تشير دراسات الكربون الأزرق إلى أن تربة المانجروف تحتجز الكربون لقرون. المصدر: IPCC، Blue Carbon Initiative.'],
+ ['يوفّر نهر النيل الغالبية العظمى (نحو 97%) من المياه المتجددة لمصر.',true,'تعتمد مصر على النيل بنسبة تقارب 97% من مواردها المتجددة. المصدر: FAO AQUASTAT.'],
+ ['يمكن إعادة تدوير كل أنواع البلاستيك إلى ما لا نهاية.',false,'تتدهور جودة البلاستيك مع كل دورة، وأنواع كثيرة لا يُعاد تدويرها عمليًا. المصدر: UNEP.'],
+ ['التبخر من بحيرة ناصر ضئيل ولا يؤثر في حسابات المياه.',false,'يمثل التبخر والتسرب فاقدًا كبيرًا يُحسب ضمن موازنة النيل. المصدر: وزارة الموارد المائية والري.'],
+ ['البث الرقمي ومراكز البيانات تسهم في انبعاثات الكربون العالمية.',true,'يستهلك البث ومراكز البيانات كهرباء، وكثير منها من الوقود الأحفوري. المصدر: IEA.']];
+let qi=0,sc=0,qt,who;
+function quiz(){
+ const el=$('#quiz');
+ if(!who){el.innerHTML='<h3>5 أسئلة، 20 ثانية لكل سؤال</h3><form id="qf"><input name="n" placeholder="اسمك" required><input name="c" list="cl" placeholder="دولتك" required><button class="btn">ابدأ التحدي</button></form>';$('#qf').onsubmit=e=>{e.preventDefault();who=Object.fromEntries(new FormData(e.target));qi=sc=0;quiz()};return}
+ if(qi>=Q.length){el.innerHTML=`<h3>نتيجتك: ${sc} من ${Q.length}</h3><p class="muted">تم حفظ نتيجتك في لوحة المتصدرين.</p><button class="btn" id="again">حاول مرة أخرى</button>`;$('#again').onclick=()=>{who=null;quiz()};return}
+ let t=20;clearInterval(qt);
+ el.innerHTML=`<div class="row"><b>سؤال ${qi+1}/${Q.length}</b><span class="chip o" id="tm" style="margin-inline-start:auto">${t}ث</span></div><p>${Q[qi][0]}</p><button class="opt" data-a="1">صحيح</button><button class="opt" data-a="0">خطأ</button><div id="ex"></div>`;
+ const fin=a=>{clearInterval(qt);const ok=a===Q[qi][1];if(ok)sc++;$$('.opt').forEach(b=>{b.disabled=true;if((b.dataset.a==='1')===Q[qi][1])b.classList.add('ok');else if(a!==null&&(b.dataset.a==='1')===a)b.classList.add('no')});$('#ex').innerHTML=`<p>${a===null?'انتهى الوقت. ':ok?'إجابة صحيحة. ':'إجابة خاطئة. '}${Q[qi][2]}</p><button class="btn" id="nx">${qi===Q.length-1?'اعرض النتيجة':'السؤال التالي'}</button>`;$('#nx').onclick=()=>{qi++;if(qi>=Q.length)save('scores',{participant_name:who.n,country:who.c,score:sc,total_questions:Q.length});quiz()}};
+ $$('.opt').forEach(b=>b.onclick=()=>fin(b.dataset.a==='1'));
+ qt=setInterval(()=>{t--;$('#tm').textContent=t+'ث';if(t<=0)fin(null)},1000);
+}
+function renderLB(){
+ const s=[...S.scores].sort((a,b)=>b.score-a.score||a.created_at-b.created_at);
+ if(!s.length)return;
+ $('#lb').innerHTML='<ol>'+s.slice(0,10).map(x=>`<li>${esc(x.participant_name)} ${esc(x.country)} <span class="chip">${x.score}/${x.total_questions}</span></li>`).join('')+'</ol>';
+ const m={};s.forEach(x=>m[x.country]=(m[x.country]||0)+x.score);
+ $('#lbC').innerHTML='<ol>'+Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,v])=>`<li>${esc(c)} <span class="chip">${v}</span></li>`).join('')+'</ol>';
+}
+quiz();
+// lab
+function calc(){const n=Math.max(1,+$('#cV').value||1),m=Math.max(1,+$('#cM').value||1),k=.1;
+ const r=[['فيديو 4K',.4],['فيديو بضغط ذكي',.24],['إنفوجرافيك',.002]].map(([l,g])=>[l,g*m*n*k]);
+ const mx=r[0][1];$('#cOut').innerHTML=r.map(([l,v])=>`<div>${l}: <b>${v.toFixed(1)} كجم CO₂</b><div style="height:8px;border-radius:4px;background:var(--mint);width:${Math.max(2,v/mx*100)}%"></div></div>`).join('')+`<p class="chip">توفير الضغط الذكي: ${(r[0][1]-r[1][1]).toFixed(1)} كجم (-40%)</p>`}
+$('#cV').oninput=$('#cM').oninput=calc;calc();
+const REEL={
+'دقيقة من أجل المياه':{hooks:['هل تعلم؟','قبل أن تفتح الصنبور المرة القادمة،','دقيقة واحدة قد تغيّر نظرتك للمياه:'],ctx:'المياه ليست مجرد مورد، بل أمن وحياة، وكل نقطة لها حساب.',sol:'ابدأ بخطوة صغيرة: رشّد الاستهلاك، وأصلح التسريب، وانقل المعلومة لمن حولك.',vis:'لقطات للنيل وقطرات مياه وصنبور',tag:['#دقيقة_من_أجل_المياه','#الأمن_المائي']},
+'التراث يحكي':{hooks:['لو تكلّمت هذه الآثار،','حجر واحد يحمل آلاف السنين، لكن','التراث في خطر، وإليك السبب:'],ctx:'تراث الأقصر وأسوان ذاكرة الإنسانية، والمناخ يهدد هذه الذاكرة.',sol:'التوثيق الرقمي والتوعية وحماية البيئة المحيطة بالمواقع تحفظ الذاكرة للأجيال.',vis:'لقطات للمعابد والنقوش بإضاءة دافئة',tag:['#التراث_يحكي','#تراث_الأقصر']},
+'حكاية مناخية من بلدي':{hooks:['في بلدي،','هذه قصة مناخية لم تُروَ بعد:','تعال أحكِ لك ما يفعله المناخ ببلدي:'],ctx:'كل بلد عربي وأفريقي يعيش قصة مناخية مختلفة، وصوت الشباب يصنع الفارق.',sol:'مبادرات محلية صغيرة، موثقة وقابلة للتكرار، تتحول إلى تغيير حقيقي.',vis:'لقطات من الشارع والطبيعة المحلية ومقابلة قصيرة',tag:['#حكاية_مناخية','#شباب_من_أجل_المناخ']}};
+const STOP=new Set('من في على إلى عن أن التي الذي هذا هذه ذلك كما مع بين عند كل أو ثم قد كان تمت هي هو لا ما إن التى الى حيث خلال أكثر'.split(' '));
+function genReel(text,type,plat){
+ const R=REEL[type],sents=text.split(/[.!؟?\n]+/).map(s=>s.trim()).filter(s=>s.length>10);
+ const cut=(s,n)=>{const w=s.split(/\s+/);return w.length>n?w.slice(0,n).join(' ')+'...':s};
+ const stat=(text.match(/[\d٠-٩][\d٠-٩.,٫]*\s?(?:%|٪|مليار|مليون|ألف|درجة|متر|سنة|سنوات|أضعاف|ضعف)?/)||[''])[0].trim();
+ const f={};text.split(/[\s،,.:؛()«»"]+/).filter(w=>w.length>3&&!STOP.has(w)).forEach(w=>f[w]=(f[w]||0)+1);
+ const kw=Object.entries(f).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).slice(0,3).map(x=>x[0]);
+ const h=R.hooks[text.length%R.hooks.length];
+ const hook=stat?`${h} الرقم ${stat} يحكي القصة كلها. ابقَ معي دقيقة.`:`${h} ${cut(sents[0]||text,14)}`;
+ const pts=[0,1,2].map(i=>sents[i]?cut(sents[i],18):`أضف هنا المعلومة رقم ${i+1} من الدراسة.`);
+ const k0=kw[0]||'الموضوع';
+ const sc=[
+  ['0-5ث','الخطّاف',hook,'لقطة قريبة سريعة + نص كبير بالرقم أو السؤال'],
+  ['5-15ث','السياق',`${R.ctx} واليوم نتحدث عن ${k0}.`,R.vis],
+  ['15-40ث','الجوهر: 3 نقاط',pts.map((p,i)=>`(${i+1}) ${p}`).join(' '),'ثلاث لقطات سريعة، كل نقطة بعنوان قصير على الشاشة'],
+  ['40-52ث','الحل',R.sol,'لقطة لشخص يتحرك أو إنفوجرافيك بسيط'],
+  ['52-60ث','الدعوة للتصرف','شارك الفيديو، وانضم إلى سفراء الوعي البيئي الرقميين عبر منصة راصد الوعي البيئي.','شاشة ختامية بـ QR الموقع وشعار المنتدى']];
+ const words=sc.map(s=>s[2]).join(' ').split(/\s+/).length,secs=Math.round(words/2.6);
+ const tags=[...R.tag,'#إعلام_ذكي_لكوكب_أخضر','#منتدى_الشباب_العربي_الأفريقي',...kw.map(k=>'#'+k.replace(/\s+/g,'_'))].join(' ');
+ return `🎬 ${type} — ${plat}\n\n`+sc.map(s=>`⏱ [${s[0]}] ${s[1]}\n🎙️ ${s[2]}\n🎬 ${s[3]}\n`).join('\n')+`\n📊 عدد الكلمات: ${words} (حوالي ${secs} ثانية${secs>62?'، اختصر النقاط لتناسب 60 ثانية':''})\n\n📝 الكابشن: ${hook}\n${tags}\n\n🌱 نصيحة Green AI: صدّر الفيديو بدقة 1080p مع ضغط ذكي بدل 4K لتقليل حجم الملف واستهلاك الطاقة.`}
+$('#rGo').onclick=()=>{const x=$('#rIn').value.trim();if(!x)return toast('الصق فكرة أو ملخصًا أولًا');$('#rOut').textContent=genReel(x,$('#rType').value,$('#rPlat').value)};
+$('#rCopy').onclick=()=>{const x=$('#rOut').textContent;if(!x)return;navigator.clipboard?.writeText(x).then(()=>toast('تم نسخ السكريبت'),()=>toast('تعذّر النسخ'))};
+// misc
+$('#qrBtn').onclick=()=>{$('#qrM').classList.add('on');const q=$('#qr');q.innerHTML='';try{new QRCode(q,{text:location.href.split('#')[0],width:220,height:220})}catch(e){q.textContent=location.href}};
+$('#qrX').onclick=()=>$('#qrM').classList.remove('on');
+$('#pdfBtn').onclick=()=>window.print();
+go(location.hash.slice(1));render();
+// Supabase: تحميل + تحديث لحظي
+async function load(k){const {data,error}=await sb.from(COL[k]).select('*').order('created_at',{ascending:false}).limit(500);if(error){console.error(error);return toast('تعذّر تحميل البيانات')}S[k]=data.map(r=>({...r,created_at:Date.parse(r.created_at)}));render()}
+if(sb)for(const k in COL){load(k);sb.channel('rt-'+k).on('postgres_changes',{event:'*',schema:'public',table:COL[k]},()=>load(k)).subscribe()}
+</script>
+</body>
+</html>
